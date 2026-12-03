@@ -59,6 +59,11 @@ label.chk{display:flex;gap:6px;align-items:center;font-weight:600}
 .o a{color:var(--orb);text-decoration:none;font-weight:600;white-space:nowrap}.o a:hover{text-decoration:underline}
 .scroll{overflow-x:auto}
 button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+@keyframes grow{from{transform:scaleY(0)}}
+.bar{transform-box:fill-box;transform-origin:bottom;animation:grow .55s ease-out backwards;animation-delay:calc(var(--i,0)*30ms)}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.badge{animation:pulse 1.8s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -216,9 +221,9 @@ function renderDash(s){
   /* ventes des 14 derniers jours */
   const days=[];for(let i=13;i>=0;i--){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-i);days.push({d,v:0})}
   ORDERS.filter(okO).forEach(o=>{const t=dOf(o);t.setHours(0,0,0,0);const x=days.find(z=>z.d.getTime()===t.getTime());if(x)x.v+=Number(o.total)});
-  const max=Math.max(...days.map(x=>x.v),1),W=700,bw=W/14,tot=days.reduce((t,x)=>t+x.v,0);
+  const an=!window.__bars;window.__bars=true;const max=Math.max(...days.map(x=>x.v),1),W=700,bw=W/14,tot=days.reduce((t,x)=>t+x.v,0);
   const bars=days.map((x,i)=>{const h=Math.round(x.v/max*100),lb=String(x.d.getDate()).padStart(2,"0")+"/"+String(x.d.getMonth()+1).padStart(2,"0");
-    return `<g><title>${lb} : ${fmt(x.v)}</title><rect x="${i*bw+10}" y="${125-h}" width="${bw-20}" height="${Math.max(h,x.v?2:1)}" rx="3" fill="${x.v?"var(--or)":"var(--ln)"}"/>${x.v?`<text x="${i*bw+bw/2}" y="${120-h}" font-size="10" text-anchor="middle" fill="var(--mu)">${Math.round(x.v/1000*10)/10}k</text>`:""}<text x="${i*bw+bw/2}" y="143" font-size="11" text-anchor="middle" fill="var(--mu)">${i%2?"":lb}</text></g>`}).join("");
+    return `<g><title>${lb} : ${fmt(x.v)}</title><rect class="${an?"bar":""}" style="--i:${i}" x="${i*bw+10}" y="${125-h}" width="${bw-20}" height="${Math.max(h,x.v?2:1)}" rx="3" fill="${x.v?"var(--or)":"var(--ln)"}"/>${x.v?`<text x="${i*bw+bw/2}" y="${120-h}" font-size="10" text-anchor="middle" fill="var(--mu)">${Math.round(x.v/1000*10)/10}k</text>`:""}<text x="${i*bw+bw/2}" y="143" font-size="11" text-anchor="middle" fill="var(--mu)">${i%2?"":lb}</text></g>`}).join("");
   const top=BOOKS.filter(b=>b.sales>0).sort((a,b)=>b.sales-a.sales).slice(0,5);
   $("#dash").innerHTML=`<b>Ventes des 14 derniers jours</b> <span class="mu">· ${fmt(tot)}</span>
     <div class="scroll"><svg viewBox="0 0 ${W} 150" role="img" aria-label="Chiffre d’affaires par jour sur 14 jours : ${fmt(tot)} au total" style="width:100%;min-width:520px;height:auto;margin-top:8px">${bars}</svg></div>
