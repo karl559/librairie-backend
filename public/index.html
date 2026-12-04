@@ -122,7 +122,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .toast button{color:#ffb98a;font-weight:700;text-decoration:underline}
 .wa{position:fixed;right:16px;bottom:16px;z-index:50;background:#128c4a;color:#fff;font-weight:700;padding:11px 18px;border-radius:999px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25);display:flex;gap:8px;align-items:center}
-.wa:hover{background:#0e6f3a}
+.wa:hover{background:#0e6f3a}.wa{transition:opacity .25s,transform .25s,background .2s}.wa.gone{opacity:0;pointer-events:none;transform:translateY(10px)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .lg{display:inline-block;vertical-align:middle;flex:none;border-radius:4px;background-repeat:no-repeat;background-position:center;background-size:contain;height:26px}
 .lg.airtel{background-image:var(--img-airtel);aspect-ratio:119/107}.lg.moov{background-image:var(--img-moov);aspect-ratio:119/102}
@@ -319,6 +319,59 @@ header.scrolled .hd{box-shadow:0 12px 34px rgba(60,40,20,.16)}
 .cta:hover .ic{transform:translateX(5px)}.add:hover .ic{transform:translateY(-2px) rotate(-10deg)}.go:hover .ic{transform:scale(1.15)}
 .x .ic{stroke-width:2}
 @media(max-width:720px){.cartbtn b{left:30px}}
+/* ===== Bas de page ===== */
+.fin{max-width:1200px;margin:0 auto;padding:0 16px}
+.band{background:linear-gradient(120deg,#d04f00,#f26a10);color:#fff;margin-top:44px;padding:36px 0}
+.band .fin{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.band h2{margin:0;font:700 clamp(22px,2.8vw,32px)/1.2 var(--serif);max-width:660px}
+.band h2 span{display:block;font:500 clamp(15px,1.8vw,19px)/1.4 Inter,sans-serif;margin-top:8px}
+.wab{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#0e6f3a;font-weight:800;font-size:16px;border-radius:999px;padding:14px 28px;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.22);transition:transform .2s}.wab:hover{transform:translateY(-2px)}
+footer{background:#f1e8d9;color:var(--ink);margin-top:0;padding:46px 0 22px;font-size:14px}
+footer b{color:var(--ink)}footer a{color:var(--ink)}footer a:hover{color:var(--orb)}
+.fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:32px}
+.fgrid h4{margin:0 0 14px;font:700 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--orb)}
+.fgrid ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}.fgrid a{text-decoration:none}
+footer .fwa{display:inline-flex;align-items:center;gap:12px;background:#128c4a;color:#fff;border-radius:18px;padding:14px 22px;font-weight:800;font-size:16px;box-shadow:0 10px 24px rgba(18,140,74,.35);transition:transform .2s,background .2s}
+footer .fwa:hover{background:#0e6f3a;color:#fff;transform:translateY(-2px)}footer .fwa small{display:block;font-weight:600;font-size:13px;opacity:.95}
+.pay{display:grid;gap:10px}.pm{display:flex;align-items:center;gap:12px;font-weight:700}
+footer .lg{height:38px;margin:0}
+.legal{border-top:1px solid #dccfba;margin-top:30px;padding-top:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px}
+.legal nav{display:flex;gap:20px;flex-wrap:wrap}footer .legal a{color:#6f655b;text-decoration:none}footer .legal a:hover{color:var(--ink)}
+@media(max-width:720px){.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child,.fgrid>div:last-child{grid-column:span 2}.band .fin{flex-direction:column;align-items:flex-start}}
+/* ===== Moins d'orange : l'orange reste pour les actions et les promos ===== */
+:root{--sand:#f1e8d9;--clay:#a07850}
+.banner{background:radial-gradient(60% 80% at 82% 8%,rgba(255,150,70,.22) 0,transparent 60%),radial-gradient(50% 70% at 8% 110%,rgba(200,160,110,.18) 0,transparent 60%),#1f1a17}
+.banner::before{background:radial-gradient(circle,rgba(255,150,70,.28),transparent 65%)}
+.kick{color:#e9dcc8}
+.logo .ic{background:var(--ink);box-shadow:0 6px 16px rgba(31,26,23,.25)}
+.cartbtn .ic{background:var(--sand);color:var(--ink)}.cartbtn:hover .ic{background:var(--ink);color:#fff}
+.trust>div>.ic{background:var(--sand);color:var(--ink)}.trust>div:hover>.ic{background:var(--ink);color:#fff}
+.eyebrow,.fgrid h4{color:var(--mu)}.eyebrow::after{background:var(--clay)}
+.marq span::before{color:var(--clay)}
+.add.in{background:var(--sand);color:var(--ink);border-color:var(--ink)}
+.bento .mini:first-child .add{background:#fbf3e6;color:var(--ink);border-color:#fbf3e6}
+.mini h3:hover,footer a:hover{color:var(--ink)}
+.search:focus-within{box-shadow:0 0 0 4px rgba(31,26,23,.12)}
+.sc svg [fill="#ff6a00"]{fill:#d9b48a}.sc svg [fill="#c24d00"]{fill:var(--clay)}.sc svg [stroke="#ff6a00"]{stroke:var(--clay)}
+.sc svg text{fill:var(--clay)}
+/* ===== Revue design : alignements et finitions ===== */
+header{display:contents}
+header .hd{position:sticky;top:8px;z-index:60;width:min(1168px,calc(100% - 32px));max-width:none;margin:8px auto 0}
+.cats{padding-left:16px;padding-right:16px}
+.bc img{height:auto;aspect-ratio:3/4;object-fit:cover;width:200px;margin-left:-62px}
+.bc{padding-right:48px}
+.logo,.logo>*:not(svg){color:var(--ink)}
+.top{color:var(--ink)}
+footer .lg{width:44px;height:38px;aspect-ratio:auto}
+.tag1{align-self:flex-start;background:rgba(255,255,255,.12);color:#fbf3e6;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 12px;font:700 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.why{margin:0;color:#cbbba6;font-size:14px;max-width:320px;line-height:1.5}
+.bento .mini:first-child .au{color:#cbbba6}
+@media(max-width:720px){
+ .bc img{width:104px;margin-left:-30px}.bc{padding-right:0}
+ header .hd{top:6px;margin-top:6px}
+ .wa{font-size:0;gap:0;padding:14px;width:52px;height:52px;justify-content:center}.wa .ic{width:26px;height:26px}
+}
+.bento .mini:first-child .img{aspect-ratio:3/4;height:auto;align-self:flex-start}
 </style>
 </head>
 <body>
@@ -385,7 +438,7 @@ header.scrolled .hd{box-shadow:0 12px 34px rgba(60,40,20,.16)}
       <li><span class="n"><svg class="ic"><use href="#i-mail"/></svg></span><div><b>3. Recevez</b><small>Les liens arrivent par e-mail</small></div></li></ul></div>
   </section>
   <div class="marq" aria-hidden="true"><div class="tr"><span>Livres numériques</span><span>PDF et EPUB</span><span>Airtel Money</span><span>Moov Money</span><span>Livraison par e-mail</span><span>Lien valable 7 jours</span><span>Livres numériques</span><span>PDF et EPUB</span><span>Airtel Money</span><span>Moov Money</span><span>Livraison par e-mail</span><span>Lien valable 7 jours</span></div></div>
-  <section class="stepsec" aria-label="Comment ça marche"><div class="eyebrow">Simple et rapide</div><h2 class="sec">Votre livre en 3 étapes</h2><div class="how3"><div class="sc"><span class="num">1</span><svg viewBox="0 0 160 120" role="img" aria-label="Pile de livres numériques"><ellipse cx="80" cy="108" rx="58" ry="7" fill="#1f1a17" opacity=".08"/><rect x="28" y="84" width="104" height="18" rx="4" fill="#1f1a17"/><rect x="28" y="88" width="104" height="3" fill="#ff6a00"/><rect x="38" y="64" width="90" height="18" rx="4" fill="#ff6a00"/><rect x="38" y="68" width="90" height="3" fill="#fff0e1"/><rect x="32" y="44" width="96" height="18" rx="4" fill="#c24d00"/><rect x="32" y="48" width="96" height="3" fill="#fff0e1"/><g class="pop3"><circle cx="124" cy="32" r="16" fill="#1a7f4b"/><path d="M116 32l6 6 11-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></svg><h3>Choisissez</h3><p>Ajoutez vos livres au panier.</p></div><div class="sc"><span class="num">2</span><svg viewBox="0 0 160 120" role="img" aria-label="Téléphone demandant le code PIN"><g fill="none" stroke="#ff6a00" stroke-width="4" stroke-linecap="round"><path class="rp" d="M34 42q-9 18 0 36"/><path class="rp r2" d="M22 32q-16 28 0 56"/><path class="rp" d="M126 42q9 18 0 36"/><path class="rp r2" d="M138 32q16 28 0 56"/></g><rect x="50" y="8" width="60" height="104" rx="12" fill="#1f1a17"/><rect x="56" y="18" width="48" height="80" rx="6" fill="#fff0e1"/><circle cx="68" cy="46" r="4" fill="#1f1a17"/><circle cx="80" cy="46" r="4" fill="#1f1a17"/><circle cx="92" cy="46" r="4" fill="#1f1a17"/><rect x="64" y="70" width="32" height="14" rx="7" fill="#ff6a00"/></svg><h3>Payez</h3><p>Confirmez avec Airtel Money ou Moov Money.</p></div><div class="sc"><span class="num">3</span><svg viewBox="0 0 160 120" role="img" aria-label="Livre envoyé par e-mail"><ellipse cx="80" cy="110" rx="52" ry="6" fill="#1f1a17" opacity=".08"/><g class="up"><rect x="62" y="18" width="38" height="56" rx="4" fill="#ff6a00"/><rect x="68" y="18" width="3" height="56" fill="#c24d00"/><rect x="76" y="30" width="18" height="3" rx="1.5" fill="#fff0e1"/><rect x="76" y="38" width="14" height="3" rx="1.5" fill="#fff0e1"/></g><rect x="30" y="56" width="100" height="52" rx="8" fill="#fff0e1" stroke="#1f1a17" stroke-width="3"/><path d="M32 60l48 32 48-32" fill="none" stroke="#1f1a17" stroke-width="3" stroke-linejoin="round"/><text x="132" y="30" font-size="16" fill="#ff6a00">✦</text><text x="22" y="46" font-size="11" fill="#c24d00">✦</text></svg><h3>Recevez</h3><p>Les liens arrivent par e-mail, en quelques instants.</p></div></div></section>
+  <section class="stepsec" id="etapes" aria-label="Comment ça marche"><div class="eyebrow">Simple et rapide</div><h2 class="sec">Votre livre en 3 étapes</h2><div class="how3"><div class="sc"><span class="num">1</span><svg viewBox="0 0 160 120" role="img" aria-label="Pile de livres numériques"><ellipse cx="80" cy="108" rx="58" ry="7" fill="#1f1a17" opacity=".08"/><rect x="28" y="84" width="104" height="18" rx="4" fill="#1f1a17"/><rect x="28" y="88" width="104" height="3" fill="#ff6a00"/><rect x="38" y="64" width="90" height="18" rx="4" fill="#ff6a00"/><rect x="38" y="68" width="90" height="3" fill="#fff0e1"/><rect x="32" y="44" width="96" height="18" rx="4" fill="#c24d00"/><rect x="32" y="48" width="96" height="3" fill="#fff0e1"/><g class="pop3"><circle cx="124" cy="32" r="16" fill="#1a7f4b"/><path d="M116 32l6 6 11-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></svg><h3>Choisissez</h3><p>Ajoutez vos livres au panier.</p></div><div class="sc"><span class="num">2</span><svg viewBox="0 0 160 120" role="img" aria-label="Téléphone demandant le code PIN"><g fill="none" stroke="#ff6a00" stroke-width="4" stroke-linecap="round"><path class="rp" d="M34 42q-9 18 0 36"/><path class="rp r2" d="M22 32q-16 28 0 56"/><path class="rp" d="M126 42q9 18 0 36"/><path class="rp r2" d="M138 32q16 28 0 56"/></g><rect x="50" y="8" width="60" height="104" rx="12" fill="#1f1a17"/><rect x="56" y="18" width="48" height="80" rx="6" fill="#fff0e1"/><circle cx="68" cy="46" r="4" fill="#1f1a17"/><circle cx="80" cy="46" r="4" fill="#1f1a17"/><circle cx="92" cy="46" r="4" fill="#1f1a17"/><rect x="64" y="70" width="32" height="14" rx="7" fill="#ff6a00"/></svg><h3>Payez</h3><p>Confirmez avec Airtel Money ou Moov Money.</p></div><div class="sc"><span class="num">3</span><svg viewBox="0 0 160 120" role="img" aria-label="Livre envoyé par e-mail"><ellipse cx="80" cy="110" rx="52" ry="6" fill="#1f1a17" opacity=".08"/><g class="up"><rect x="62" y="18" width="38" height="56" rx="4" fill="#ff6a00"/><rect x="68" y="18" width="3" height="56" fill="#c24d00"/><rect x="76" y="30" width="18" height="3" rx="1.5" fill="#fff0e1"/><rect x="76" y="38" width="14" height="3" rx="1.5" fill="#fff0e1"/></g><rect x="30" y="56" width="100" height="52" rx="8" fill="#fff0e1" stroke="#1f1a17" stroke-width="3"/><path d="M32 60l48 32 48-32" fill="none" stroke="#1f1a17" stroke-width="3" stroke-linejoin="round"/><text x="132" y="30" font-size="16" fill="#ff6a00">✦</text><text x="22" y="46" font-size="11" fill="#c24d00">✦</text></svg><h3>Recevez</h3><p>Les liens arrivent par e-mail, en quelques instants.</p></div></div></section>
   <section class="trust" aria-label="Nos garanties">
     <div><svg class="ic"><use href="#i-mail"/></svg><span><b>Réception par e-mail</b><small>Aucun colis, aucune attente</small></span></div>
     <div><svg class="ic"><use href="#i-smartphone"/></svg><span><b>Mobile Money</b><small>Airtel Money et Moov Money</small></span></div>
@@ -401,7 +454,13 @@ header.scrolled .hd{box-shadow:0 12px 34px rgba(60,40,20,.16)}
   <div class="grid" id="grid" aria-live="polite"></div>
 </main>
 
-<footer><div class="wrap"><div><b>Libris</b><br>Librairie en ligne · Livres numériques (PDF et EPUB)</div><div>Libreville, Gabon<br>WhatsApp : <a id="fwa" href="https://wa.me/24177655832" target="_blank" rel="noopener">077 65 58 32</a><br><span class="lg airtel" role="img" aria-label="Airtel Money"></span><span class="lg moov" role="img" aria-label="Moov Money"></span></div><div><a href="/p/mentions-legales">Mentions légales</a><br><a href="/p/conditions-de-vente">Conditions de vente</a><br><a href="/p/remboursement">Remboursement</a><br><a href="/p/confidentialite">Confidentialité</a><br><a href="/p/contact">Contact</a></div></div></footer>
+<section class="band"><div class="fin"><h2>Tu n’as pas trouvé ton livre ?<span>Dis-le nous sur WhatsApp, on le trouve pour toi</span></h2><a class="wab" href="https://wa.me/24177655832?text=Bonjour%2C%20je%20cherche%20le%20livre%20%3A%20" target="_blank" rel="noopener"><svg class="ic" style="width:26px;height:26px"><use href="#i-message"/></svg>Écrire sur WhatsApp</a></div></section>
+<footer><div class="fin"><div class="fgrid">
+<div><b style="font:700 22px var(--serif)">Libris</b><p style="margin:6px 0 16px;color:var(--mu)">Librairie en ligne · Livres numériques (PDF et EPUB), livrés par e-mail à Libreville et partout au Gabon.</p><p style="margin:0;font-weight:700">Libreville, Gabon<br><span style="font-weight:500;color:var(--mu)">WhatsApp : 077 65 58 32</span></p></div>
+<div><h4>Catégories</h4><ul id="fcats"></ul></div>
+<div><h4>Aide</h4><ul><li><a href="#etapes">Comment ça marche</a></li><li><a href="/p/contact">Je n’ai pas reçu mes livres</a></li><li><a href="/p/contact">Nous contacter</a></li></ul></div>
+<div><h4>Nous acceptons</h4><div class="pay"><span class="pm"><span class="lg airtel" role="img" aria-label="Logo Airtel Money"></span>Airtel Money</span><span class="pm"><span class="lg moov" role="img" aria-label="Logo Moov Money"></span>Moov Money</span></div><p style="margin:12px 0 0;color:var(--mu)">Paiement sur votre téléphone, livres reçus par e-mail.</p></div>
+</div><div class="legal"><span style="color:#6f655b">© Libris · Libreville, Gabon</span><nav><a href="/p/mentions-legales">Mentions légales</a><a href="/p/conditions-de-vente">Conditions de vente</a><a href="/p/remboursement">Remboursement</a><a href="/p/confidentialite">Confidentialité</a></nav></div></div></footer>
 
 <div class="ov" id="ov"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Panier" aria-hidden="true">
@@ -446,6 +505,7 @@ const fm=b=>b.f.map(x=>x.toUpperCase()).join(" · ");
 function nav(){
   $("#nav").innerHTML=CATS.map(c=>`<button class="${c===cat?"on":""}" data-c="${esc(c)}">${esc(c==="Tout"?"Tous":c)}</button>`).join("");
   $("#side").innerHTML=CATS.map(c=>`<button class="${c===cat?"on":""}" data-c="${esc(c)}"><span>${esc(c==="Tout"?"Tous les livres":c)}</span>${ic("chevron-right")}</button>`).join("");
+  {const fc=$("#fcats");if(fc){const L=CATS.filter(c=>c!=="Tout");fc.innerHTML=L.map(c=>`<li><a href="#cat" data-c="${esc(c)}">${esc(c)}</a></li>`).join("");fc.parentElement.hidden=!L.length}}
   const act=$("#nav .on"),nv=$("#nav");if(act&&nv&&cat!=="Tout")nv.scrollTo({left:act.getBoundingClientRect().left-nv.getBoundingClientRect().left+nv.scrollLeft-(nv.clientWidth-act.offsetWidth)/2,behavior:RM.matches?"auto":"smooth"});
 }
 function view(){
@@ -625,18 +685,20 @@ let lastAdded=null;const seen=new Set();
 function syncLock(){document.documentElement.classList.toggle("lock",$("#drawer").classList.contains("on")||$("#pm").classList.contains("on"))}
 const RV=("IntersectionObserver" in window&&!RM.matches)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");if(e.target.dataset.k)seen.add(e.target.dataset.k);RV.unobserve(e.target)}}),{rootMargin:"0px 0px -6% 0px",threshold:.08}):null;
 function reveal(root){if(!RV)return;document.documentElement.classList.add("js-rv");(root||document).querySelectorAll(".rv:not(.in)").forEach(el=>RV.observe(el))}
-document.querySelectorAll(".trust>div,.how li,.head,footer .wrap>div,#fbest,#fpromo,.sc,.stepsec>.eyebrow,.stepsec>.sec").forEach((e,i)=>{e.classList.add("rv");e.style.setProperty("--i",i)});
+document.querySelectorAll(".trust>div,.how li,.head,.fgrid>div,#fbest,#fpromo,.sc,.stepsec>.eyebrow,.stepsec>.sec").forEach((e,i)=>{e.classList.add("rv");e.style.setProperty("--i",i)});
 reveal(document);
 if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("idle",!e.isIntersecting)));document.querySelectorAll(".banner,.il,.marq,.stepsec").forEach(el=>io.observe(el))}
 let tk=false;addEventListener("scroll",()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{tk=false;const y=scrollY;document.querySelector("header").classList.toggle("scrolled",y>8);$("#top").classList.toggle("on",y>700)})},{passive:true});
+{const bd=document.querySelector(".band");if(bd&&"IntersectionObserver" in window)new IntersectionObserver(es=>es.forEach(e=>$("#wa").classList.toggle("gone",e.isIntersecting))).observe(bd)}
+{const qi=document.querySelector(".search input");if(qi&&matchMedia("(max-width:720px)").matches)qi.placeholder="Rechercher…"}
 $("#cbar").onclick=()=>{say("");$("#cmsg").className="msg";show(true)};
 $("#top").onclick=()=>scrollTo({top:0,behavior:RM.matches?"auto":"smooth"});
 function feat(){
   const top=[...B].filter(b=>b.pop>0).sort((x,y)=>y.pop-x.pop).slice(0,3),pr=B.filter(b=>b.o).sort((x,y)=>disc(y)-disc(x)).slice(0,10);
-  const mini=b=>`<article class="mini"><button class="img" data-d="${b.id}" aria-label="Voir ${esc(b.t)}"><img src="${esc(b.img)}" alt="" loading="lazy" width="640" height="880">${b.o?`<span class="off">-${Math.round(disc(b)*100)} %</span>`:""}</button><div class="mb2"><h3 data-d="${b.id}">${esc(b.t)}</h3><div class="au">${esc(b.a)}</div><div class="pr"><b>${fmt(b.p)}</b>${b.o?`<s>${fmt(b.o)}</s>`:""}</div><button class="add${cart[b.id]?" in":""}" data-add="${b.id}">${ic("shopping-cart")}${cart[b.id]?"Dans le panier":"Ajouter"}</button></div></article>`;
+  const mini=(b,f)=>`<article class="mini"><button class="img" data-d="${b.id}" aria-label="Voir ${esc(b.t)}"><img src="${esc(b.img)}" alt="" loading="lazy" width="640" height="880" onload="this.classList.add('ld')" onerror="this.classList.add('ld')">${b.o?`<span class="off">-${Math.round(disc(b)*100)} %</span>`:""}</button><div class="mb2">${f?'<span class="tag1">N°1 des ventes</span>':""}<h3 data-d="${b.id}">${esc(b.t)}</h3><div class="au">${esc(b.a)}</div><div class="pr"><b>${fmt(b.p)}</b>${b.o?`<s>${fmt(b.o)}</s>`:""}</div>${f?'<p class="why">Livre numérique livré par e-mail dès que votre paiement est confirmé.</p>':""}<button class="add${cart[b.id]?" in":""}" data-add="${b.id}">${ic("shopping-cart")}${cart[b.id]?"Dans le panier":"Ajouter"}</button></div></article>`;
   $("#fbest").hidden=top.length<3;$("#fpromo").hidden=pr.length<2;
   $("#feat").hidden=!!q||cat!=="Tout"||($("#fbest").hidden&&$("#fpromo").hidden);
-  $("#bento").innerHTML=top.map(mini).join("");$("#rail").innerHTML=pr.map(mini).join("")}
+  $("#bento").innerHTML=top.map((b,i)=>mini(b,i===0)).join("");$("#rail").innerHTML=pr.map(mini).join("")}
 {const h=document.querySelector(".banner h1");if(h)h.innerHTML=h.textContent.trim().split(/\s+/).map((w,i)=>`<span class="w" style="--w:${i}">${w}</span>`).join(" ");
 const bn=document.querySelector(".banner");
 if(bn&&matchMedia("(hover:hover) and (pointer:fine)").matches&&!RM.matches){let r;bn.addEventListener("pointermove",e=>{cancelAnimationFrame(r);r=requestAnimationFrame(()=>{const b=bn.getBoundingClientRect();bn.style.setProperty("--tx",((e.clientX-b.left)/b.width-.5).toFixed(3));bn.style.setProperty("--ty",((e.clientY-b.top)/b.height-.5).toFixed(3))})});bn.addEventListener("pointerleave",()=>{bn.style.setProperty("--tx",0);bn.style.setProperty("--ty",0)})}}
