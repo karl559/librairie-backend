@@ -375,6 +375,7 @@ footer .lg{width:44px;height:38px;aspect-ratio:auto}
 /* recherche / filtre : les résultats s'affichent tout de suite, sans passer par l'accueil */
 body.filtering .hero,body.filtering .marq,body.filtering .stepsec,body.filtering .trust,body.filtering #feat{display:none!important}
 #cat{scroll-margin-top:96px}
+.clr{border:1px solid var(--ink);border-radius:999px;padding:7px 14px;font-weight:700;font-size:13px;background:var(--paper);color:var(--ink);margin-right:auto;margin-left:14px}.clr:hover{background:var(--ink);color:#fff}.clr[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -452,7 +453,7 @@ body.filtering .hero,body.filtering .marq,body.filtering .stepsec,body.filtering
   <div id="fbest"><div class="eyebrow">Les plus vendus</div><h2 class="sec">Ce que lisent nos clients</h2><div class="bento" id="bento"></div></div>
   <div id="fpromo"><div class="eyebrow">Bonnes affaires</div><h2 class="sec">Promotions du moment</h2><div class="rail" id="rail"></div></div>
 </section>
-  <div class="head" id="cat"><h2 id="ttl">Tous nos livres</h2>
+  <div class="head" id="cat"><h2 id="ttl">Tous nos livres</h2><button type="button" class="clr" id="clr" data-clear hidden>✕ Tout afficher</button>
     <select id="sort" aria-label="Trier les livres"><option value="pop">Les plus vendus</option><option value="asc">Prix croissant</option><option value="desc">Prix décroissant</option><option value="promo">Promotions</option></select></div>
   <div class="grid" id="grid" aria-live="polite"></div>
 </main>
@@ -513,6 +514,7 @@ function nav(){
 }
 /* recherche : sans accents, sans ponctuation, tous les mots (dans n'importe quel ordre) */
 const nk=s=>norm(s).replace(/[^a-z0-9]+/g," ").trim();
+function resetAll(){q="";cat="Tout";$("#q").value="";nav();grid()}
 function view(){
   const T=nk(q).split(" ").filter(Boolean);
   let l=B.filter(b=>(cat==="Tout"||b.c===cat)&&(!T.length||(h=>T.every(t=>h.includes(t)))(nk(b.t+" "+b.a+" "+b.c))));
@@ -527,6 +529,7 @@ function grid(){feat();
   const top=[...B].filter(b=>b.pop>0).sort((x,y)=>y.pop-x.pop).slice(0,3).map(b=>b.id);
   $("#ttl").textContent=q?`Résultats pour « ${q} »`:(cat==="Tout"?"Tous nos livres":cat);
   const l=view();
+  {const t=$("#ttl"),f=!!q||cat!=="Tout";if(f)t.textContent+=" ("+l.length+")";$("#clr").hidden=!f}
   $("#grid").innerHTML=l.length?l.map((b,ix)=>{const d=Math.round(disc(b)*100),k=top.indexOf(b.id);
     return `<article class="p rv${seen.has(String(b.id))?" in":""}" data-k="${b.id}" style="--i:${ix}"><button class="img" data-d="${b.id}" aria-label="Voir ${esc(b.t)}"><img src="${esc(b.img)}" alt="Couverture de ${esc(b.t)}" loading="lazy" width="640" height="880" onload="this.classList.add('ld')" onerror="this.classList.add('ld')">${k>=0?`<span class="rk">Top ${k+1}</span>`:""}${d?`<span class="off">-${d} %</span>`:""}</button>
     <div class="pb"><h3 data-d="${b.id}">${esc(b.t)}</h3><div class="au">${esc(b.a)}</div>
@@ -630,18 +633,19 @@ function resume(){const p=getP();if(!p||!p.ref||Date.now()-p.t>30*60*1000){setP(
 
 document.addEventListener("click",ev=>{const t=ev.target,g=s=>t.closest(s);
   let x;
-  if(x=g("[data-c]")){cat=x.dataset.c;nav();grid()}
+  if(x=g("[data-c]")){q="";$("#q").value="";cat=x.dataset.c;nav();grid()}
   if(x=g("[data-d]"))detail(x.dataset.d);
   if(x=g("[data-add]")){const a=x.closest("article"),im=a?a.querySelector(".img img"):$("#pb .det img");fly(im);cart[x.dataset.add]=1;lastAdded=String(x.dataset.add);drawer();grid();lastAdded=null;closeM();toast("Ajouté au panier",1)}
   if(x=g("[data-buy]")){cart[x.dataset.buy]=1;drawer();grid();closeM();say("");$("#cmsg").className="msg";show(true)}
   if(x=g("[data-copy]"))copyLink(x.dataset.copy);
   if(x=g("[data-fix]")){$("#em").value=x.dataset.fix;$("#emh").innerHTML="";$("#em").focus()}
   if(x=g("[data-m]")){delete cart[x.dataset.m];drawer();grid()}
-  if(g("[data-clear]")){q="";cat="Tout";$("#q").value="";nav();grid()}
+  if(g("[data-clear]"))resetAll();
   if(g("[data-close]")||t.id==="pm")closeM();
 });
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape"){closeM();show(false)}});
 $("#q").addEventListener("input",ev=>{q=ev.target.value.trim();grid()});
+$("#q").addEventListener("keydown",ev=>{if(ev.key==="Escape"&&(q||cat!=="Tout"))resetAll()});
 $("#sf").addEventListener("submit",ev=>{ev.preventDefault();$("#cat").scrollIntoView({behavior:"smooth"})});
 $("#sort").addEventListener("change",ev=>{sort=ev.target.value;grid()});
 $("#open").onclick=()=>show(true);$("#close").onclick=()=>show(false);$("#ov").onclick=()=>show(false);
